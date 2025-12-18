@@ -1,6 +1,6 @@
-from note_manager import NoteManager
-from ai_service import AIService
-from message_decorator import MessageDecorator
+from modules.note_manager import NoteManager
+from modules.ai_service import AIService
+from modules.message_decorator import MessageDecorator
 
 # Create instances
 note_manager = NoteManager()
@@ -37,7 +37,7 @@ def main():
 
         print(message)
 
-        print('✅Done')
+        print('\n✅Done')
 
     except FileNotFoundError as fe:
         print(f'Note does not exist {fe}')
@@ -52,8 +52,9 @@ def main():
 
 
 if __name__ == '__main__':
+    """ Add new notes
+    When you finish adding notes type 'done'
+    It will save added notes in to a .txt file
+    It will analys your notes with Gemini AI
+    """
     main()
-    # Today I learn about python file handling
-    # I need to remember to practice regex tomorrow
-    # The weather was beautiful today
-    # I completed 3 codding projects this week

@@ -1,6 +1,5 @@
 from datetime import datetime
 
-
 class NoteManager:
     def __init__(self):
         self.__notes = []

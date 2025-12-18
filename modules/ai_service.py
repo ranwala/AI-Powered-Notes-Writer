@@ -7,7 +7,7 @@ load_dotenv()
 
 class AIService:
     def __init__(self):
-        self.llm = GoogleGenerativeAI(model='gemini-2.5-flash-lite')
+        self.llm = GoogleGenerativeAI(model='gemini-2.5-flash')
 
     def ask_from_ai(self, notes: list[str]):
         """ Ask about user for notes from AI """
