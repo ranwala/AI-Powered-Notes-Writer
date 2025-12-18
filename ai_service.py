@@ -10,6 +10,7 @@ class AIService:
         self.llm = GoogleGenerativeAI(model='gemini-2.5-flash-lite')
 
     def ask_from_ai(self, notes: list[str]):
+        """ Ask about user for notes from AI """
         prompt = f"""
         Analyze the following texts and return JSON with:
         - sentiment (label + reason)

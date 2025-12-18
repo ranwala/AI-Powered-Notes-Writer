@@ -1,6 +1,8 @@
 class MessageDecorator:
+
     @classmethod
     def decorate_message(cls, message):
+        """ Modify LLM generated message """
         sentiment = message['sentiment']
         themes = message['themes']
         actions = message['action_items']
@@ -25,4 +27,5 @@ class MessageDecorator:
 
     @classmethod
     def formated_list(cls, items):
+        """ Format list of items """
         return f"{'\n'.join(f"    *. {item}" for item in items)}"
