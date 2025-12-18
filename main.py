@@ -1,41 +1,56 @@
 from note_manager import NoteManager
 from ai_service import AIService
+from message_decorator import MessageDecorator
 
 # Create note manager instance
 note_manager = NoteManager()
 ai_service = AIService()
+msg_decorator = MessageDecorator()
 
 def main():
 
-    print('Enter your notes (type `done` when finished):\n')
+    try:
+        print('Enter your notes (type `done` when finished):\n')
 
-    user_input = ''
-    notes = []
+        # Generate notes
+        notes = note_manager.generate_notes()
 
-    while user_input != 'done':
-        user_input = input('Note: ')
+        print('\nWriting notes to the file...')
 
-        if user_input.lower() == 'done':
-            break
+        # Save notes in to a separate file
+        response = note_manager.save_note()
 
-        notes.append(user_input)
+        if response is not None:
+            print(f'file saved: {response} \n')
 
-    print('\nWriting notes to the file...')
+            print('Notes saved successfully!')
+            print(f'Total notes saved: {len(notes)}')
+        else:
+            print('Something went wrong. Please try again.')
 
-    # Save notes in to a separate file
-    # response = note_manager.save_note(notes)
-    ai_service.ask_from_ai(notes)
+        # AI Analysis start here
+        print('\nAI ANALYSIS OF YOUR NOTES...\n')
 
-    # if response is not None:
-    #     print(f'file saved: {response} \n')
-    #
-    #     print('Notes saved successfully!')
-    #     print(f'Total notes saved: {len(notes)}')
-    # else:
-    #     print('Something went wrong. Please try again.')
+        response = ai_service.ask_from_ai(notes)
+        message = msg_decorator.decorate_message(response)
+
+        print(message)
+
+    except FileNotFoundError as fe:
+        print(f'Note does not exist {fe}')
+    except PermissionError as pe:
+        print(f'Permission denied {pe}')
+    except OSError as oe:
+        print(f'OS error {oe}')
+    except ValueError as ve:
+        print(f'Value error {ve}')
+    except Exception as ex:
+        print(f'Unknown error {ex}')
 
 
 if __name__ == '__main__':
     main()
     # Today I learn about python file handling
     # I need to remember to practice regex tomorrow
+    # The weather was beautiful today
+    # I completed 3 codding projects this week

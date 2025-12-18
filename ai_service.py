@@ -1,3 +1,4 @@
+import json
 from dotenv import load_dotenv
 
 from langchain_google_genai import GoogleGenerativeAI
@@ -14,13 +15,16 @@ class AIService:
         - sentiment (label + reason)
         - themes (list)
         - action_items (list)
-        - productivity_score (0-100)
+        - motivational_message
+        - productivity_score (1-10)
         
         Texts:
         {notes}
+        
+        Do NOT include markdown or the word 'json'.
         """
 
         response = self.llm.invoke(prompt)
 
-        print(response)
+        return json.loads(response)
 

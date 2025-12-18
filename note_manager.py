@@ -2,27 +2,27 @@ from datetime import datetime
 
 
 class NoteManager:
+    def __init__(self):
+        self.__notes = []
 
-    @classmethod
-    def save_note(cls, note: list[str]) -> str | None:
-        try:
-            now = datetime.now()
-            file_name = f'notes_{now.strftime('%Y-%m-%d-%H-%M-%S')}.txt'
+    def generate_notes(self):
 
-            with open(file_name, 'at', encoding='utf-8') as file:
-                file.write('\n'.join(note))
+        while True:
+            user_input = input('Note: ')
 
-            return file_name
+            if user_input.lower() == 'done':
+                break
 
-        except FileNotFoundError as fe:
-            print(f'Note does not exist {fe}')
-        except PermissionError as pe:
-            print(f'Permission denied {pe}')
-        except OSError as oe:
-            print(f'OS error {oe}')
-        except ValueError as ve:
-            print(f'Value error {ve}')
-        except Exception as ex:
-            print(f'Unknown error {ex}')
+            self.__notes.append(user_input)
 
-        return None
+        return self.__notes
+
+
+    def save_note(self) -> str | None:
+        now = datetime.now()
+        file_name = f'notes_{now.strftime('%Y-%m-%d-%H-%M-%S')}.txt'
+
+        with open(file_name, 'at', encoding='utf-8') as file:
+            file.write('\n'.join(self.__notes))
+
+        return file_name
